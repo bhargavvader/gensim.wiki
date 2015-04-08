@@ -64,7 +64,7 @@ for vector in corpus: # convert each document to a bag-of-word vector
 
 A: (by [Christian Ledermann](https://github.com/cleder))
 
-*This code makes the simplifying assumption that sentence-ending punctuation should be excluded from the text and that `.` and `:` always end a sentence.*
+*This code makes the simplifying assumption that sentence-ending punctuation should be excluded from the text and that `.` and `:` always end a sentence. [text-sentence text tokenizer and sentence splitter](https://pypi.python.org/pypi/text-sentence/) may be a better alternative*
 
 ```python
 
