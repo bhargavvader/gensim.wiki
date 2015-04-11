@@ -64,6 +64,8 @@ To start a new release, first branch off `develop`:
     $ export RELEASE=0.7.8
     $ git checkout -b release-${RELEASE} develop
 
+**Bump up version in `setup.py` and in `docs/src/conf.py`**.
+
 To finalize the release, re-generate Cython files (if changed): 
 
     $ cython gensim/models/word2vec_inner.pyx
@@ -82,8 +84,11 @@ and then merge the branch into `master` and `develop`, tagging `master`:
 And update [PyPI](https://pypi.python.org/pypi/gensim) & [documentation](http://radimrehurek.com/gensim/):
 
     $ cd docs/src && make clean html upload && cd -
+    $ python ./setup.py sdist bdist_wheel
+    $ cp dist/gensim-${RELEASE}.tar.gz /tmp && cd /tmp && tar xvzf gensim-${RELEASE}.tar.gz
+    $ cd /tmp/gensim-${RELEASE}
     $ MALLET_HOME=~/Downloads/mallet-2.0.7 python ./setup.py test # run tests
-    $ python ./setup.py sdist bdist_wheel upload
+    $ python ./setup.py register sdist bdist_wheel upload
 
 Legal
 ------
