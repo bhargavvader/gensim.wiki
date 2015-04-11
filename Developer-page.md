@@ -2,26 +2,6 @@ The code for `gensim` is hosted here, on github. Contributions in the form of [p
 
 If you don't feel confident in your git and/or Python, you can get up-to-speed with [these tutorials](http://matthew-brett.github.com/pydagogue/). If your contribution is more in the idea department rather than code, use the [gensim mailing list](http://groups.google.com/group/gensim).
 
-Code style
------------
-
-There should be no trailing whitespace in source code. Whitespace on empty Python lines (lines separating blocks of code/methods etc.) is fine and even desirable, but not supported in git natively and therefore more difficult to work around.
-
-To make sure you didn't introduce any trailing whitespace in your commit, enable the pre-commit hook (=move file `.git/hooks/pre-commit.sample` to `.git/hooks/pre-commit`). In this file, there should be a line:
-
-    exec git diff-index --check --cached $against --
-
-Change it to:
-
-    exec git diff-index --check --cached $against gensim
-
-Now every commit inside the `gensim` directory will be first checked by this hook. If there is trailing whitespace, the hook will refuse the commit and give you the offending line(s), which you must fix first. Fix either manually or en-masse with:
-
-    $ # for MacOS and other BSD's
-    $ find gensim -name '*.py' | xargs sed -i '' 's/[[:space:]]*$//'
-    $ # for GNU sed (i.e. GNU/Linux distros)
-    $ find gensim -name '*.py' | xargs sed -i 's/\s*$//'
-
 Documentation
 -------------
 
@@ -34,7 +14,6 @@ API documentation that appears on the web is automatically generated from docstr
     cd docs/src
     make clean html 
     make upload # upload to web: need write access to radimrehurek.com
-
 
 Git flow
 ---------
@@ -101,6 +80,33 @@ And update documentation at http://radimrehurek.com/gensim :
 
     $ cd docs/src && make clean html upload && cd -
 
+Code style
+-----------
+
+No trailing whitespace in source code. Whitespace on empty Python lines (lines separating blocks of code/methods etc.) is fine and even desirable, but not supported in git natively and therefore more difficult to work around.
+
+To make sure you didn't introduce any trailing whitespace in your commit, enable the pre-commit hook (=move file `.git/hooks/pre-commit.sample` to `.git/hooks/pre-commit`). In this file, there should be a line:
+
+    exec git diff-index --check --cached $against --
+
+Change it to:
+
+    exec git diff-index --check --cached $against gensim
+
+Now every commit inside the `gensim` directory will be first checked by this hook. If there is trailing whitespace, the hook will refuse the commit and give you the offending line(s), which you must fix first. Fix either manually or en-masse with:
+
+```sh
+    $ # for MacOS and other BSD's
+    $ find gensim -name '*.py' | xargs sed -i '' 's/[[:space:]]*$//'
+    $ # for GNU sed (i.e. GNU/Linux distros)
+    $ find gensim -name '*.py' | xargs sed -i 's/\s*$//'
+```
+
 Legal
 ------
-Should your contribution be included in the `gensim` project, you will also have to **agree to assign joint ownership** of your changes (your code patch, documentation fix, whatever) to me. This means I will have the full rights to incorporate, distribute and/or further modify your changes, without any fees or restrictions. This is needed in open-source projects because you are automatically the copyright owner of your contribution by law, and I cannot do anything with it without your permission.
+
+By submitting your contribution to be included in the `gensim` project, you **agree to assign joint ownership** of your changes (your code patch, documentation fix, whatever) to me, Radim Řehůřek.
+
+This means I will have the full rights to incorporate, distribute and/or further modify your changes, without any fees or restrictions from you.
+
+This is needed in open-source projects because you are automatically the copyright owner of your contribution by law, and I couldn't do anything with it without your permission.
