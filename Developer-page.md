@@ -78,7 +78,7 @@ Upload to [PyPI](https://pypi.python.org/pypi/gensim):
 
 And update documentation at http://radimrehurek.com/gensim :
 
-    $ cd docs/src && make clean html upload && cd -
+    $ cd docs/src && make clean html upload
 
 Code style
 -----------
