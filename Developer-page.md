@@ -88,15 +88,18 @@ and then merge the branch into `master` and `develop`, tagging `master`:
     $ git checkout develop
     $ git merge --no-ff release-${RELEASE}
     $ git branch -d release-${RELEASE}
+    $ git push origin develop
 
 And update [PyPI](https://pypi.python.org/pypi/gensim) & [documentation](http://radimrehurek.com/gensim/):
 
-    $ cd docs/src && make clean html upload && cd -
-    $ python ./setup.py sdist bdist_wheel
-    $ cp dist/gensim-${RELEASE}.tar.gz /tmp && cd /tmp && tar xvzf gensim-${RELEASE}.tar.gz
-    $ cd /tmp/gensim-${RELEASE}
+    $ git clone git@github.com:piskvorky/gensim.git --branch master /tmp/gensim
+    $ cd /tmp/gensim
     $ MALLET_HOME=~/Downloads/mallet-2.0.7 python ./setup.py test # run tests
     $ python ./setup.py register sdist bdist_wheel upload
+
+Update & upload documentation to http://radimrehurek.com/gensim :
+
+    $ cd docs/src && make clean html upload && cd -
 
 Legal
 ------
