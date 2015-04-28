@@ -109,7 +109,7 @@ corpora.MmCorpus.serialize('filtered_corpus.mm', vt[corpus], id2word=new_dict)
 
 ```
 
-###Q9: How do load a model in Python 3 that was trained and saved using Python 2?
+###Q9: How do I load a model in Python 3 that was trained and saved using Python 2?
 
 A: (by [Matti Lyra](https://github.com/mattilyra))
 
