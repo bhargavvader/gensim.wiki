@@ -118,18 +118,18 @@ There are two things standing in your way
 1. Python dictionary pickling `LdaModel.id2word`
 2. Small NumPy arrays
 
-The LdaModel.save already does save large NumPy array (> 10MB) to separate files using
-NumPy own io functionality. Smaller arrays however, resulting either from small training
-corpora or by using `alpha=auto`, are pickled along with the rest of the `LdaModel` object.
+The `LdaModel.save` already does save large NumPy arrays (> 10MB) to separate files using
+NumPy's own IO functionality. Smaller arrays however - resulting either from small training
+corpora or by using `alpha=auto` - are pickled along with the rest of the `LdaModel` object.
 
-Trying to load a model in Python 3 will result in an error like the folling
+Trying to load a model in Python 3 will result in an error like the following
 
 ```
 UnicodeDecodeError: 'ascii' codec can't decode byte 0xba in position 6: ordinal not in range(128)
 ```
 
 To get around this you need to remove the `id2word` dictionary from the LdaModel before
-saving, and ensure that all the NumPy arrays regardless of size are saved to separate
+saving, and ensure that _all_ the NumPy arrays regardless of size are saved to separate
 files.
 
 ```python
