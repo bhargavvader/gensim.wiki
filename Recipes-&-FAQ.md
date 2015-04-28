@@ -108,3 +108,65 @@ vt = VocabTransform(old2new)
 corpora.MmCorpus.serialize('filtered_corpus.mm', vt[corpus], id2word=new_dict)
 
 ```
+
+###Q9: How do load a model in Python 3 that was trained and saved using Python 2?
+
+A: (by [Matti Lyra](https://github.com/mattilyra))
+
+There are two things standing in your way
+
+1. Python dictionary pickling `LdaModel.id2word`
+2. Small NumPy arrays
+
+The LdaModel.save already does save large NumPy array (> 10MB) to separate files using
+NumPy own io functionality. Smaller arrays however, resulting either from small training
+corpora or by using `alpha=auto`, are pickled along with the rest of the `LdaModel` object.
+
+Trying to load a model in Python 3 will result in an error like the folling
+
+```
+UnicodeDecodeError: 'ascii' codec can't decode byte 0xba in position 6: ordinal not in range(128)
+```
+
+To get around this you need to remove the `id2word` dictionary from the LdaModel before
+saving, and ensure that all the NumPy arrays regardless of size are saved to separate
+files.
+
+```python
+
+# Python 2
+import json
+from gensim.models.ldamodel import LdaModel
+
+id2word = lda.id2word
+lda.id2word = None
+# save the expElogbeta and state.sstats separately using numpy not pickle,
+# if you're using alpha=auto or you've set alpha or eta to some array yourself you
+# should add 'alpha', and 'eta' to the 'separately' list
+lda.save('~/Desktop/temp/migrate.2to3.gensim', separately=['expElogbeta', 'sstats'])
+
+with open('~/Desktop/temp/migrate.2to3.id2word.json', 'w') as out:
+    json.dump(id2word, out)
+
+```
+
+You can then load the model normally in Python 3, but have to remember to also load the
+dictionary
+
+```python
+
+# Python 3
+import json
+from gensim.models.ldamodel import LdaModel
+
+with open('~/Desktop/temp/migrate.2to3.id2word.json', 'w') as fh:
+    id2word = json.load(fh)
+id2word = {int(k):v for k,v in id2word.items()}
+
+id2word = lda.id2word
+lda.id2word = None
+# load the model and replace the separately stored id2word dictionary
+lda = LdaModel.load('~/Desktop/temp/migrate.2to3.gensim')
+lda.id2word = id2word
+
+```
