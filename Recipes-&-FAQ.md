@@ -113,7 +113,7 @@ corpora.MmCorpus.serialize('filtered_corpus.mm', vt[corpus], id2word=new_dict)
 
 A: (by [Matti Lyra](https://github.com/mattilyra))
 
-There are two things standing in your way
+Python pickling is not backward compatible. There are two things standing in your way:
 
 1. Python dictionary pickling `LdaModel.id2word`
 2. Small NumPy arrays
@@ -144,14 +144,15 @@ lda.id2word = None
 # if you're using alpha=auto or you've set alpha or eta to some array yourself you
 # should add 'alpha', and 'eta' to the 'separately' list
 lda.save('~/Desktop/temp/migrate.2to3.gensim', separately=['expElogbeta', 'sstats'])
+lda.id2word = id2word  # restore the dictionary
 
-with open('~/Desktop/temp/migrate.2to3.id2word.json', 'w') as out:
+with open('~/Desktop/temp/migrate.2to3.id2word.json', 'wb') as out:
     json.dump(id2word, out)
 
 ```
 
 You can then load the model normally in Python 3, but have to remember to also load the
-dictionary
+dictionary:
 
 ```python
 
