@@ -163,8 +163,6 @@ with open('~/Desktop/temp/migrate.2to3.id2word.json', 'w') as fh:
     id2word = json.load(fh)
 id2word = {int(k):v for k,v in id2word.items()}
 
-id2word = lda.id2word
-lda.id2word = None
 # load the model and replace the separately stored id2word dictionary
 lda = LdaModel.load('~/Desktop/temp/migrate.2to3.gensim')
 lda.id2word = id2word
