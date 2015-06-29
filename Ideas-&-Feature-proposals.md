@@ -98,6 +98,8 @@ Evaluation can use the Lee corpus of human similarity judgements included in gen
 
 Ramage &al's [Labeled LDA](http://aclweb.org/anthology//D/D09/D09-1026.pdf).
 
+Jagarlamundi's [Seeded LDA](http://www.umiacs.umd.edu/~jags/index.html) 
+
 Implementation of sLDA on [David Blei's page](https://www.cs.princeton.edu/~blei/topicmodeling.html).
 
 [Gensim github issue #121](https://github.com/piskvorky/gensim/issues/121).
