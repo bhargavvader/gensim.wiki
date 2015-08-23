@@ -1,4 +1,4 @@
-See also general gensim [Ideas & Feature proposals].
+See also general gensim [[Ideas & Feature proposals]].
 
 ###Implement 'Translation Matrix' of 'Exploiting similarities among languages for machine translation'
 
