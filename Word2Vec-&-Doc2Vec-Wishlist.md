@@ -11,3 +11,7 @@ The same technique could be valuable for adapting to drifting word representatio
 [Implementation work by Georgiana Dinu](http://clic.cimec.unitn.it/~georgiana.dinu/down/), linked from the word2vec homepage, may be relevant if license-compatible. 
 
 ---
+
+###Add 'Adagrad' Gradient-Descent Option
+
+Some Word2Vec/Doc2Vec papers or projects suggest they've used 'Adagrad' to speed gradient-descent. Having it as an option (for comparative evaluation) and then possibly the default (if it's a clear speed win) would be nice for Word2Vec/Doc2Vec. 
