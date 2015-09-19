@@ -60,21 +60,21 @@ To finalize the release, re-generate Cython files (if changed):
 
 and then merge the branch into `master` and `develop`, tagging `master`:
 
-    $ git checkout master
-    $ git merge --no-ff release-${RELEASE}
-    $ git tag -a ${RELEASE} -m "${RELEASE}"
-    $ git push --tags origin master
-    $ git checkout develop
-    $ git merge --no-ff release-${RELEASE}
-    $ git branch -d release-${RELEASE}
-    $ git push origin develop
+    git checkout master
+    git merge --no-ff release-${RELEASE}
+    git tag -a ${RELEASE} -m "${RELEASE}"
+    git push --tags origin master
+    git checkout develop
+    git merge --no-ff release-${RELEASE}
+    git branch -d release-${RELEASE}
+    git push origin develop
 
 Upload to [PyPI](https://pypi.python.org/pypi/gensim):
 
-    $ git clone git@github.com:piskvorky/gensim.git --branch master /tmp/gensim
-    $ cd /tmp/gensim
-    $ MALLET_HOME=~/Downloads/mallet-2.0.7 python ./setup.py test # run tests
-    $ python ./setup.py register sdist bdist_wheel upload
+    git clone git@github.com:piskvorky/gensim.git --branch master /tmp/gensim
+    cd /tmp/gensim
+    MALLET_HOME=~/Downloads/mallet-2.0.7 python ./setup.py test # run tests
+    python ./setup.py register sdist bdist_wheel upload
 
 And update documentation at http://radimrehurek.com/gensim :
 
