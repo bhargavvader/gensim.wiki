@@ -138,7 +138,7 @@ files.
 import json
 from gensim.models.ldamodel import LdaModel
 
-id2word = lda.id2word
+id2word = {k:v for k, v in lda.id2word.items()}
 lda.id2word = None
 # save the expElogbeta and state.sstats separately using numpy not pickle,
 # if you're using alpha=auto or you've set alpha or eta to some array yourself you
@@ -162,7 +162,6 @@ from gensim.models.ldamodel import LdaModel
 
 with open('~/Desktop/temp/migrate.2to3.id2word.json') as fh:
     id2word = json.load(fh)
-id2word = {int(k):v for k, v in id2word.items()}
 
 # load the model and replace the separately stored id2word dictionary
 lda = LdaModel.load('~/Desktop/temp/migrate.2to3.gensim')
