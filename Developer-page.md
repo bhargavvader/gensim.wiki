@@ -74,8 +74,6 @@ Upload to [PyPI](https://pypi.python.org/pypi/gensim):
     git clone git@github.com:piskvorky/gensim.git --branch master /tmp/gensim
     cd /tmp/gensim
     DTM_PATH=~/dtm/dtm_binary MALLET_HOME=~/Downloads/mallet-2.0.7 python ./setup.py test # run tests
-
-
     python ./setup.py register sdist bdist_wheel upload
 
 And update documentation at http://radimrehurek.com/gensim :
