@@ -32,7 +32,9 @@ Ideally the solution will wrap an existing dedicated, fast, robust library; writ
 
 The solution **must support online computation** (data coming as a non-repeatable stream of documents); batch processing is not enough.
 
-**Resources**: [Celery](http://www.celeryproject.org/), [Spark](http://spark.apache.org/), [Disco](http://discoproject.org/), [Storm, Samza](http://samza.incubator.apache.org/learn/documentation/0.7.0/comparisons/storm.html). Get in touch on the [mailing list](https://groups.google.com/forum/#!forum/gensim)/[@radimrehurek](https://twitter.com/radimrehurek)/[@ogrisel](https://twitter.com/ogrisel).
+Integration with a framework that plays well with Python (i.e. avoids [Spark's serialisation](http://www.slideshare.net/wesm/pydata-the-next-generation) ) to disk would be better, so [Ibis](http://www.ibis-project.org/) is a good candidate.
+
+**Resources**: [Ibis](http://www.ibis-project.org/) [Celery](http://www.celeryproject.org/), [Spark](http://spark.apache.org/), [Disco](http://discoproject.org/), [Storm, Samza](http://samza.incubator.apache.org/learn/documentation/0.7.0/comparisons/storm.html). Get in touch on the [mailing list](https://groups.google.com/forum/#!forum/gensim)/[@radimrehurek](https://twitter.com/radimrehurek)/[@ogrisel](https://twitter.com/ogrisel).
 
 ## Visualizations
 
@@ -219,3 +221,7 @@ UAI.
 
 Wallach, H. M. (2006). Topic modeling: beyond bag-ofwords.
 ICML.
+
+## Word Movers Distance for word2vec
+
+https://github.com/piskvorky/gensim/issues/482
