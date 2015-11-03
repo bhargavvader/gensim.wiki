@@ -72,10 +72,12 @@ and then merge the branch into `master` and `develop`, tagging `master`:
     git push origin develop
 
 Build and upload to Rackspace Win and OSX wheels:
+
     https://ci.appveyor.com/project/tmylk/gensim-ahs80
     https://github.com/MacPython/gensim-wheels
 
 Download Windows and OSX wheels for upload in twine:
+
     python setup.py sdist fetch_artifacts
 
 Upload to [PyPI](https://pypi.python.org/pypi/gensim):
