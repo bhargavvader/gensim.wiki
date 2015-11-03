@@ -38,6 +38,8 @@ To merge a feature back into `develop`:
 Making a new release
 ----------------------
 
+Check OSX build is passing in this [MacPython PR](https://github.com/MacPython/gensim-wheels/pull/1) that tracks develop
+
 To start a new release, first branch off `develop`:
 
     $ export RELEASE=0.7.8
@@ -71,12 +73,23 @@ and then merge the branch into `master` and `develop`, tagging `master`:
     git branch -d release-${RELEASE}
     git push origin develop
 
-Build and upload to Rackspace Win and OSX wheels:
+Update MacPython repo to build and upload to Rackspace OSX wheel:
+
+   git clone https://github.com/MacPython/gensim-wheels.git 
+   cd gensim
+   git checkout master && git pull
+   cd ..
+   git add gensim
+   git commit -m "updating gensim to latest"
+   git push
+   Wait for build and upload to finish in https://travis-ci.org/MacPython/gensim-wheels
+
+Build and upload to Rackspace Win:
 
     https://ci.appveyor.com/project/tmylk/gensim-ahs80
-    https://github.com/MacPython/gensim-wheels
+    
 
-Download Windows and OSX wheels for upload in twine:
+Download Windows and OSX wheels(Note: Designed for upload in twine):
 
     python setup.py sdist fetch_artifacts
 
