@@ -75,6 +75,7 @@ and then merge the branch into `master` and `develop`, tagging `master`:
 
 Update MacPython repo to build and upload to Rackspace OSX wheel:
 
+
    git clone https://github.com/MacPython/gensim-wheels.git 
    cd gensim
    git checkout master && git pull
