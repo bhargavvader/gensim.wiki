@@ -47,7 +47,6 @@ To start a new release, first branch off `develop`:
 
 **Bump up version in `setup.py` and in `docs/src/conf.py`**.
 
-Add text description in https://github.com/piskvorky/gensim/tags
 
 To finalize the release, re-generate Cython files (if changed): 
 
@@ -72,6 +71,9 @@ and then merge the branch into `master` and `develop`, tagging `master`:
     git merge --no-ff release-${RELEASE}
     git branch -d release-${RELEASE}
     git push origin develop
+
+
+Add text description in https://github.com/piskvorky/gensim/tags
 
 Update MacPython repo to build and upload to Rackspace OSX wheel:
 
