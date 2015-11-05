@@ -79,10 +79,13 @@ Update MacPython repo to build and upload to Rackspace OSX wheel:
 
 
     git clone https://github.com/MacPython/gensim-wheels.git 
-    cd gensim
-    git checkout master && git pull
-    cd ..
-    git add gensim
+    # delete gensim
+    vi .gitmodules
+    rm -rf gensim
+    git add .
+    git submodule update
+    git submodule add https://github.com/piskvorky/gensim.git
+    git add .
     git commit -m "updating gensim to latest"
     git push
     Wait for build and upload to finish in https://travis-ci.org/MacPython/gensim-wheels
