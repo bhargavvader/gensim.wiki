@@ -103,7 +103,7 @@ Create clean folder for upload and run tests:
     DTM_PATH=~/dtm/dtm_binary MALLET_HOME=~/Downloads/mallet-2.0.7 python ./setup.py test # run tests
 Download Windows and OSX wheels(Note: Designed for upload in twine):
 
-    python setup.py sdist fetch_artifacts
+    rm -rf dist && python setup.py sdist fetch_artifacts
 
 Upload to [PyPI](https://pypi.python.org/pypi/gensim):
     
