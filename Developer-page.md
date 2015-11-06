@@ -93,18 +93,23 @@ Update MacPython repo to build and upload to Rackspace OSX wheel:
 Build and upload to Rackspace Win:
 
     https://ci.appveyor.com/project/tmylk/gensim-ahs80
-    
 
+Create clean folder for upload and run tests:
+
+    git clone https://github.com/piskvorky/gensim.git --branch master /tmp/gensim
+    cd /tmp/gensim
+    DTM_PATH=~/dtm/dtm_binary MALLET_HOME=~/Downloads/mallet-2.0.7 python ./setup.py test # run tests
 Download Windows and OSX wheels(Note: Designed for upload in twine):
 
     python setup.py sdist fetch_artifacts
 
 Upload to [PyPI](https://pypi.python.org/pypi/gensim):
+    
+    twine upload dist/*
 
-    git clone git@github.com:piskvorky/gensim.git --branch master /tmp/gensim
-    cd /tmp/gensim
-    DTM_PATH=~/dtm/dtm_binary MALLET_HOME=~/Downloads/mallet-2.0.7 python ./setup.py test # run tests
-    python ./setup.py register sdist bdist_wheel upload
+If you don't have twine, then use this instead: python ./setup.py register sdist upload
+(Please don't create a local UNIX wheel as PyPi doesn't accept UNIX wheels.)
+(Please don't create a universal wheel as pip prefers it over C-extensions.)
 
 And update documentation at http://radimrehurek.com/gensim :
 
