@@ -38,7 +38,8 @@ To merge a feature back into `develop`:
 Making a new release
 ----------------------
 
-Check OSX build is passing in this [MacPython PR](https://github.com/MacPython/gensim-wheels/pull/1) that tracks develop
+Check OSX and Win builds that track develop are passing:
+ [MacPython PR](https://github.com/MacPython/gensim-wheels/pull/1) anad [Appveyor](https://ci.appveyor.com/project/tmylk/gensim-ahs80)
 
 To start a new release, first branch off `develop`:
 
@@ -91,7 +92,7 @@ Update MacPython repo to build and upload to Rackspace OSX wheel:
     git push
     Wait for build and upload to finish in https://travis-ci.org/MacPython/gensim-wheels
 
-Build and upload to Rackspace Win:
+TODO: Not working now, see #472 Build and upload to Rackspace Win:
 
     https://ci.appveyor.com/project/tmylk/gensim-ahs80
 
