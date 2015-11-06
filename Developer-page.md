@@ -51,14 +51,14 @@ To start a new release, first branch off `develop`:
 To finalize the release, re-generate Cython files (if changed): 
 
 ```sh
-    $ # regenerate word2vec C file
-    $ cython gensim/models/word2vec_inner.pyx
-    $ sed -i '' -e's/[[:space:]]*$//' gensim/models/word2vec_inner.c
-    $ # regenerate doc2vec file
-    $ cython gensim/models/doc2vec_inner.pyx
-    $ sed -i '' -e's/[[:space:]]*$//' gensim/models/doc2vec_inner.c
+    # regenerate word2vec C file
+    cython gensim/models/word2vec_inner.pyx
+    sed -i '' -e's/[[:space:]]*$//' gensim/models/word2vec_inner.c
+    # regenerate doc2vec file
+    cython gensim/models/doc2vec_inner.pyx
+    sed -i '' -e's/[[:space:]]*$//' gensim/models/doc2vec_inner.c
 
-    $ git commit -a -m "regenerated C files with Cython"
+    git commit -a -m "regenerated C files with Cython"
 ```
 
 and then merge the branch into `master` and `develop`, tagging `master`:
