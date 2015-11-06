@@ -78,7 +78,8 @@ Add text description in https://github.com/piskvorky/gensim/tags
 Update MacPython repo to build and upload to Rackspace OSX wheel:
 
 
-    git clone https://github.com/MacPython/gensim-wheels.git 
+    git clone https://github.com/MacPython/gensim-wheels.git /tmp/gensim_wheels
+    cd /tmp/gensim_wheels
     # delete gensim
     vi .gitmodules
     rm -rf gensim
