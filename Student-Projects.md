@@ -610,3 +610,6 @@ RaRe Technologies offers a financial reward as well as technical and academic as
 [11] [Radim Řehůřek and Petr Sojka (2010). Software framework for topic modelling with large corpora. Proc. LREC Workshop on New Challenges for NLP Frameworks](http://www.fi.muni.cz/usr/sojka/papers/lrec2010-rehurek-sojka.pdf)
 
 [12] [Gensim on github](https://github.com/piskvorky/gensim)
+
+
+## BigARTM wrapper 
