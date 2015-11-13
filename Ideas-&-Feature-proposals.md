@@ -14,11 +14,11 @@ If you'd like to work on any of the topics below, or have your own ideas, get in
 
 The current implementation has linear complexity in the number of indexed documents, although with extremely low constant factors. It can retrieve "top-100 most similar" among millions of indexed documents in hundreds of milliseconds on a common laptop. The retrieved results are exact, which is an overkill in many applications: approximate results retrieved in sub-linear time may be enough.
 
-**To do**: Evaluate and integrate a fast library for approximate k-NN search.
+**To do**: Evaluate and integrate fast libraries for approximate k-NN search. Create a concise API that abstracts from a particular library, so that algorithms that need k-NN accept any implementation that follows this API. Create a gensim wrapper for select k-NN libraries that will follow this API.
 
-Implement classes that follow the [Similarity](http://radimrehurek.com/gensim/similarities/docsim.html) API, using existing libraries like [NearPy](http://nearpy.io/), [kgraph](http://www.kgraph.org/), [ANNoy](https://github.com/spotify/annoy) or similar.
+The desired API should follow the existing [Similarity](http://radimrehurek.com/gensim/similarities/docsim.html) API, but allowing existing libraries like [NearPy](http://nearpy.io/), [kgraph](http://www.kgraph.org/), [ANNoy](https://github.com/spotify/annoy) or similar to be "plugged in" as the k-NN execution engine as well.
 
-Ideally the solution will wrap an existing dedicated, fast, robust library; writing a **good** and scalable k-NN library is a non-trivial task. Most academic implementations don't fit the bill; see exploration of the Python landscape and summary at http://radimrehurek.com/2013/12/performance-shootout-of-nearest-neighbours-contestants/#survivors
+Ideally, the solution simply will wrap an existing dedicated, fast, robust library; writing a **good** and scalable k-NN library from scratch is a non-trivial task. Most academic implementations don't fit the bill; see exploration of the Python landscape and summary at http://radimrehurek.com/2013/12/performance-shootout-of-nearest-neighbours-contestants/#survivors
 
 **Resources**: Developers of all the packages mentioned above are responsive, aware of gensim and open to improvements/feedback. Gensim contains a super fast, linear scan for similarity search, which can serve as a baseline for any benchmarking and as API reference.
 
