@@ -78,23 +78,21 @@ Add text description in https://github.com/piskvorky/gensim/tags
 
 Update MacPython repo to build and upload to Rackspace OSX wheel:
 
-
     git clone https://github.com/MacPython/gensim-wheels.git /tmp/gensim_wheels
     cd /tmp/gensim_wheels
     # delete gensim
-    vi .gitmodules
     rm -rf gensim
-    git add .
+    git submodule init
     git submodule update
-    git submodule add https://github.com/piskvorky/gensim.git
-    git add .
+    cd gensim
+    git checkout master && git pull
+    cd ..
+    git add gensim
     git commit -m "updating gensim to latest"
     git push
     Wait for build and upload to finish in https://travis-ci.org/MacPython/gensim-wheels
 
-TODO: Not working now, see #472 Build and upload to Rackspace Win:
-
-    https://ci.appveyor.com/project/tmylk/gensim-ahs80
+Check [Appveyor build](https://ci.appveyor.com/project/piskvorky/gensim/) has finished and uploaded new wheel to [storag](http://17a25141cb7f75c18ee4-676a79255544e7711e0dd8bccdcdd1cb.r23.cf2.rackcdn.com)
 
 Create clean folder for upload and run tests:
 
