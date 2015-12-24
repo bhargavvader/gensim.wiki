@@ -169,3 +169,13 @@ lda = LdaModel.load('~/Desktop/temp/migrate.2to3.gensim')
 lda.id2word = id2word
 
 ```
+
+### Q10: Loading a word2vec model created by another program fails with `UnicodeDecodeError: 'utf-8' codec can't decode bytes in position ...`
+
+**A:** The strings (words) stored in the model are not valid utf8. By default, gensim decodes the words using the `strict` encoding settings, which results in the above exception when an invalid utf8 sequence is encountered.
+
+The fix is on your side and it is to either:
+
+a) Store your model using a program that understands unicode and utf8 (such as gensim). Some C and Java word2vec tools are known to **truncate the string words at *byte* boundaries**, which can result in cutting a multi-byte utf8 character in half, making it non-valid utf8, leading to this error.
+
+b) Set the `unicode_errors` flag when running `load_word2vec_model`, e.g. `load_word2vec_model(..., unicode_errors='ignore')`. Note that this silences the error, but the utf8 problem is still there -- invalid utf8 characters will just be ignored in this case.
