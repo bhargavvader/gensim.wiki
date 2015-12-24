@@ -170,7 +170,7 @@ lda.id2word = id2word
 
 ```
 
-### Q10: Loading a word2vec model created by another program fails with `UnicodeDecodeError: 'utf-8' codec can't decode bytes in position ...`
+### Q10: Loading a word2vec model fails with `UnicodeDecodeError: 'utf-8' codec can't decode bytes in position ...`
 
 **A:** The strings (words) stored in the model are not valid utf8. By default, gensim decodes the words using the `strict` encoding settings, which results in the above exception when an invalid utf8 sequence is encountered.
 
