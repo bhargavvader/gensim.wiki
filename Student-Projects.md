@@ -611,5 +611,10 @@ RaRe Technologies offers a financial reward as well as technical and academic as
 
 [12] [Gensim on github](https://github.com/piskvorky/gensim)
 
+## WordRank 
+
+WordRank is a new word embedding algorithm.
+
+Investigate how it compares to word2vec by expanding on the approach in this [blog](http://deliprao.com/archives/124).
 
 ## BigARTM wrapper 
