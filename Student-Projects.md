@@ -1,6 +1,6 @@
-A list of student projects in data mining for [Gensim](https://github.com/piskvorky/gensim/), a scientific Python package for efficient, large-scale topic modeling.
+# A list of Google Summer of Code and student thesis projects for [Gensim](https://github.com/piskvorky/gensim/), a scientific Python package for efficient, large-scale topic modelling.
 
-We offer financial reward as well as technical and academic assistance for completing these projects.
+We offer financial reward as well as technical and academic assistance for completing these projects. Expectations are high though; read [this general summary before applying](https://wiki.python.org/moin/SummerOfCode/Expectations).
 
 If you'd like to work on any of the topics below, or have your own ideas, get in touch at student-projects@rare-technologies.com.
 
