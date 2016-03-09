@@ -78,7 +78,7 @@ class DirOfPlainTextCorpus(object):
     def __iter__(self):
         for fn in os.listdir(self.dirname):
             text = open(os.path.join(self.dirname, fn)).read()
-            for sentence in self.SPLIT_SENTENCES.split(text)
+            for sentence in self.SPLIT_SENTENCES.split(text):
                 yield gensim.utils.simple_preprocess(sentence, deacc=True)
 
 model = gensim.models.Word2Vec(DirOfPlainTextCorpus('/path/to/dir'), size=200, min_count=5, workers=2)
