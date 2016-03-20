@@ -1,4 +1,4 @@
-# A list of Google Summer of Code and student thesis projects for [Gensim](https://github.com/piskvorky/gensim/), a scientific Python package for efficient, large-scale topic modelling.
+### A list of Google Summer of Code and student thesis projects for [Gensim](https://github.com/piskvorky/gensim/), a scientific Python package for efficient, large-scale topic modelling.
 
 We offer financial reward as well as technical and academic assistance for completing these projects. Expectations are high though; read [this general summary before applying](https://wiki.python.org/moin/SummerOfCode/Expectations).
 
