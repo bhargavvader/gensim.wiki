@@ -2,7 +2,7 @@
 
 We offer financial reward as well as technical and academic assistance for completing these projects. Expectations are high though; read [this general summary before applying](https://wiki.python.org/moin/SummerOfCode/Expectations).
 
-If you'd like to work on any of the topics below, or have your own ideas, get in touch at student-projects@rare-technologies.com.
+**If you'd like to work on any of the topics below, or have your own ideas, get in touch at student-projects@rare-technologies.com.**
 
 ---
 
