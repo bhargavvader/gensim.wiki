@@ -18,7 +18,7 @@ Other things to keep in mind while going about this project is Gensim's philosop
 
 ### Community Bonding Period
 
-- Before the official time period begins I intend to fix some of the outstanding issues ([\[#113\]](https://github.com/piskvorky/gensim/issues/113) and add a few basic functionality (such as [\[#64\]](https://github.com/piskvorky/gensim/issues/64), among others.
+- Before the official time period begins I intend to fix some of the outstanding issues [\[#113\]](https://github.com/piskvorky/gensim/issues/113) and add a few basic functionality (such as [\[#64\]](https://github.com/piskvorky/gensim/issues/64), among others.
 
 ### May 25th -  June 7th
 
@@ -47,7 +47,7 @@ how to build our API for this.
 
 - Now that we have our Dynamic Topic Model, it's time to test and fine-tune and give insights.
 - There are already papers which talk and articles which discuss the use of Dynamic Topic Modelling and their insights [ [\[13\]](http://ceur-ws.org/Vol-974/lakdatachallenge2013_01.pdf)  [\[14\]](http://jmlr.org/proceedings/papers/v28/shalit13.pdf)].
-- After tuning on different scenarios and the corpuses the above references use, we can see how this implementation holds up to standard previous implementations such as [[\[4\]](https://code.google.com/archive/p/princeton-statistical-learning/downloads)].
+- After tuning on different scenarios and the corpuses the above references use, we can see how this implementation holds up to standard previous implementations such as [\[4\]](https://code.google.com/archive/p/princeton-statistical-learning/downloads)].
 
 ### August 3rd - August 16th
 
