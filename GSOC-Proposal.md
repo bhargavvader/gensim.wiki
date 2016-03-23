@@ -7,7 +7,12 @@ Dynamic Topic Models [http://www.stat.uchicago.edu/~lafferty/pdf/dtm.pdf,https:/
 
 ## Technical Details
 
-Dynamic Topic Models were first described here [2]. Reading the paper gives a pretty clear idea of how to go about things.
+Dynamic Topic Models were first described here [2]. One of the main tenets of the Dynamic Topic Model is that the topics in time `t` have evolved from the topics in time `t-1`. To make this happen, there is a relationship between the hyper parameters associated with each time slice. All of this is a stark difference from your typical LDA implementation, and the challenges/differences in DTM start making themselves clear now.
+For starters, we can't sample documents and the topics they've evolved from the way we normally do. In typical language modeling applications, Dirichlet distributions are used to model uncertainty about the distributions over words. However, the Dirichlet is not amenable to sequential modeling. Blei's paper describes the models for drawing your parameters (α, β), and the topics. As described by him - "Our approach is thus to model sequences of compositional random variables by chaining Gaussian distributions in a dynamic model and mapping the emitted values to the simplex." How this works into our code would be a topic of discussion.
+
+We are soon faced with another small problem - "Working with time series over the natural parameters enables the use of Gaussian models for the time dynamics; however, due to the nonconjugacy of the Gaussian and multinomial models, posterior inference is intractable."  He goes on to explain a  variational method for approximate posterior inference. They suggest Kalman Filtering [https://en.wikipedia.org/wiki/Kalman_filter] and Wavelet Regression as ways to go about this. 
+
+Other things to keep in mind while going about this project is Gensim's philosophy of not loading in memory, and addressing the lack of a timed stream functionality. 
 
 ## Schedule of Deliverables
 
