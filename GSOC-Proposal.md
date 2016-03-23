@@ -18,23 +18,44 @@ Other things to keep in mind while going about this project is Gensim's philosop
 
 ### May 25th -  June 7th
 
-**You need to accomplish this to mid-term.**
+- Before this time period I intend to fix some of the outstanding issues (particularly https://github.com/piskvorky/gensim/issues/113) and add a few basic functionality (such as https://github.com/piskvorky/gensim/issues/64).
+
+- Work on sampling the documents, words, and topics, according to Gaussian State Space Model described.
+
 
 ### June 8th - June 21th
 
-**You need to accomplish this to mid-term.**
+- Can start with tests to make sure the sampling methods work right.
+- Figure out how to workaround posterier inference approximation and add functionality of Kalman Filtering or Wavelet Regression if needed.
+- The basic building blocks of DTM are being assembled so far.
 
 ### June 22nd - July 5th
 
+- Engineer in time-slices to our existing system and test our above results over a range.
+- Since time-slices have not been introduced in Gensim before, we might need to spend some time working on
+how to build our API for this. 
+
 ### July 6th - July 19th
+
+- By now we should have a crude representation of Dynamic Topic Model set up.
+- Put our building blocks together and make sure the results are at least on par with the current gensim wrapper.
+- Test using the corpus described here - [].
 
 ### July 20th - August 2nd
 
+- Now that we have our Dynamic Topic Model, it's time to test and fine-tune and give insights.
+- There are already papers which talk and articles which discuss the use of Dynamic Topic Modelling and their insights [].
+- After tuning on different scenarios and the corpuses the above references use, we can see how this implementation holds up to standard previous implementations such as [].
+
 ### August 3rd - August 16th
+
+- Work on possible bugs and problems our implementation will have at this point. Make sure all edge and corner cases are handled.
+- As mentioned in the project deliverables, time, memory usage and accuracy is what we will primarily concern ourselves with at this point. 
 
 ### August 17th - August 21th 19:00 UTC
 
-**Week to scrub code, write tests, improve documentation, etc.**
+- By now there will be a good amount of insight of how our model works, and knowledge of parameter selection, number of topics will be known according to different scenarios.
+- Documentation of the same, cleaning, and seeing how we can set up our code to implement multiple cores should be discussed, if not completed.
 
 ## Future works
 
